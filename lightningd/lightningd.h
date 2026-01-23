@@ -93,6 +93,9 @@ struct config {
 
 	/* Commit feerate offset above min_feerate to use as a channel opener */
 	u32 feerate_offset;
+
+	/* Enable metadata emulator sidecar (experimental) */
+	bool enable_metadata_emulator_sidecar;
 };
 
 typedef STRMAP(const char *) alt_subdaemon_map;
