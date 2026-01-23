@@ -1007,6 +1007,7 @@ static const struct config testnet_config = {
 	.max_fee_multiplier = 10,
 	.commit_fee_percent = 100,
 	.feerate_offset = 5,
+	.enable_metadata_emulator_sidecar = false,
 };
 
 /* aka. "Dude, where's my coins?" */
@@ -1085,6 +1086,7 @@ static const struct config mainnet_config = {
 	.max_fee_multiplier = 10,
 	.commit_fee_percent = 100,
 	.feerate_offset = 5,
+	.enable_metadata_emulator_sidecar = false,
 };
 
 static void check_config(struct lightningd *ld)
@@ -1574,6 +1576,10 @@ static void register_opts(struct lightningd *ld)
 		       opt_set_u32, opt_show_u32, &ld->config.feerate_offset,
 		       "Additional feerate per kw to apply to feerate updates "
 		       "as the channel opener");
+	clnopt_witharg("--enable-metadata-emulator-sidecar", OPT_SHOWBOOL,
+		       opt_set_bool_arg, opt_show_bool,
+		       &ld->config.enable_metadata_emulator_sidecar,
+		       "Enable metadata emulator sidecar");
 	clnopt_witharg("--min-emergency-msat", OPT_SHOWMSATS,
 		       opt_set_sat_nondust, opt_show_sat, &ld->emergency_sat,
 		       "Amount to leave in wallet for spending anchor closes");
