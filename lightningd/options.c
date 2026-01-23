@@ -1004,6 +1004,8 @@ static const struct config testnet_config = {
 
 	.require_confirmed_inputs = false,
 
+	.enable_metadata_emulator_sidecar = false,
+
 	.max_fee_multiplier = 10,
 	.commit_fee_percent = 100,
 	.feerate_offset = 5,
@@ -1081,6 +1083,8 @@ static const struct config mainnet_config = {
 	.allowdustreserve = false,
 
 	.require_confirmed_inputs = false,
+
+	.enable_metadata_emulator_sidecar = false,
 
 	.max_fee_multiplier = 10,
 	.commit_fee_percent = 100,
@@ -1478,6 +1482,10 @@ static void register_opts(struct lightningd *ld)
 		       opt_set_bool_arg, opt_show_bool,
 		       &ld->config.require_confirmed_inputs,
 		       "Confirmations required for inputs to funding transaction (v2 opens only)");
+	clnopt_witharg("--enable-metadata-emulator-sidecar", OPT_SHOWBOOL,
+		       opt_set_bool_arg, opt_show_bool,
+		       &ld->config.enable_metadata_emulator_sidecar,
+		       "Enable metadata emulator sidecar (experimental)");
 	clnopt_witharg("--cltv-delta", OPT_SHOWINT, opt_set_u32, opt_show_u32,
 			 &ld->config.cltv_expiry_delta,
 			 "Number of blocks for cltv_expiry_delta");
