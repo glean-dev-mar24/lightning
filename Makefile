@@ -364,6 +364,7 @@ include closingd/Makefile
 include onchaind/Makefile
 include connectd/Makefile
 include lightningd/Makefile
+include metadata_emulatord/Makefile
 include cli/Makefile
 include doc/Makefile
 include contrib/msggen/Makefile

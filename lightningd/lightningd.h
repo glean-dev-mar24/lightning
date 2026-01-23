@@ -214,6 +214,9 @@ struct lightningd {
 	/* Daemon looking after peers during init / before channel. */
 	struct subd *connectd;
 
+	/* Metadata emulator sidecar (optional) */
+	struct subd *metadata_emulatord;
+
 	/* All peers we're tracking (by node_id) */
 	struct peer_node_id_map *peers;
 	/* And those in database by dbid */

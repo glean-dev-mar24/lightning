@@ -1,0 +1,14 @@
+# Wire protocol for metadata_emulatord
+
+# Initialize the metadata emulator daemon
+msgtype,metadata_emulatord_init,9000
+msgdata,metadata_emulatord_init,chainparams,chainparams,
+
+# Daemon replies that it's initialized successfully
+msgtype,metadata_emulatord_init_reply,9100
+
+# Ping the metadata emulator daemon for readiness check
+msgtype,metadata_emulatord_ping,9001
+
+# Pong reply from metadata emulator daemon
+msgtype,metadata_emulatord_pong,9101

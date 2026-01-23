@@ -74,6 +74,7 @@
 #include <lightningd/hsm_control.h>
 #include <lightningd/io_loop_with_timers.h>
 #include <lightningd/lightningd.h>
+#include <lightningd/metadata_emulator_control.h>
 #include <lightningd/onchain_control.h>
 #include <lightningd/peer_htlcs.h>
 #include <lightningd/plugin.h>
@@ -395,6 +396,7 @@ static const char *subdaemons[] = {
 	"lightning_connectd",
 	"lightning_gossipd",
 	"lightning_hsmd",
+	"lightning_metadata_emulatord",
 	"lightning_onchaind",
 	"lightning_openingd"
 };
@@ -1388,6 +1390,9 @@ int main(int argc, char *argv[])
 	 *  queries.   It also hands us the latest channel_updates for our
 	 *  channels. */
 	gossip_init(ld, connectd_gossipd_fd);
+
+	/*~ Initialize the metadata emulator sidecar if enabled */
+	metadata_emulator_init(ld);
 
 	/*~ Create RPC socket: now lightning-cli can send us JSON RPC commands
 	 *  over a UNIX domain socket specified by `ld->rpc_filename`. */
