@@ -51,6 +51,50 @@ def test_onion(directory, oniontool):
     assert(out == ['payload=06020104040104'])
 
 
+def test_onion_custom_payload_from_stdin(oniontool):
+    """Generate with explicit hop data and decode the onion from stdin."""
+    payload = '021234'
+    onion = subprocess.check_output(
+        [oniontool, 'generate', f'{privkeys[0]}/{payload}', privkeys[1]]
+    ).decode('ASCII').strip()
+
+    out = subprocess.check_output(
+        [oniontool, 'decode', '-', privkeys[0]],
+        input=onion.encode('ASCII')
+    ).decode('ASCII').strip().split('\n')
+
+    assert out[0] == f'payload={payload}'
+    assert out[1].startswith('next=')
+
+
+def test_onion_assocdata_required(directory, oniontool):
+    """Onions generated with associated data require the same data to decode."""
+    tempfile = os.path.join(directory, 'onion')
+    assocdata = '00' * 32
+    wrong_assocdata = '11' * 32
+    onion = subprocess.check_output(
+        [oniontool, '--assoc-data', assocdata, 'generate'] + pubkeys[:2]
+    ).decode('ASCII').strip()
+
+    with open(tempfile, 'w') as f:
+        f.write(onion)
+
+    out = subprocess.check_output(
+        [oniontool, '--assoc-data', assocdata, 'decode', tempfile, privkeys[0]]
+    ).decode('ASCII').strip().split('\n')
+    assert out[0].startswith('payload=')
+    assert out[1].startswith('next=')
+
+    wrong_decode = subprocess.run(
+        [oniontool, '--assoc-data', wrong_assocdata,
+         'decode', tempfile, privkeys[0]],
+        capture_output=True,
+        encoding='utf-8'
+    )
+    assert wrong_decode.returncode == 1
+    assert 'Error processing message.' in wrong_decode.stderr
+
+
 def test_rendezvous_onion(directory, oniontool):
     """Create a compressed onion, decompress it at the RV node and then forward normally.
     """
